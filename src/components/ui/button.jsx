@@ -6,17 +6,6 @@ export const buttonClassName = {
 export function Button({ className = "", children, ...props }) {
   return (
     <button
-      className={`bg-[#125ced] text-white border-none hover:bg-[#072e7c] transition-colors ${buttonClassName.className} ${className}`}
-      {...props}
-    >
-      {children}
-    </button>
-  );
-}
-
-export function Button2({ className = "", children, ...props }) {
-  return (
-    <button
       className={`mb-0 border-none cursor-pointer hover:bg-[#898a8b] ${buttonClassName.className} ${className}`}
       {...props}
     >

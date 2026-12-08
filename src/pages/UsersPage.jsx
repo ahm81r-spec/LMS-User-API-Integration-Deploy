@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button2 } from "./ui/button";
+import { Button } from "../components/ui/button";
 import { useNavigate } from "react-router-dom";
 
 export default function UsersPage({ token, role }) {
@@ -120,9 +120,9 @@ export default function UsersPage({ token, role }) {
                     }
                   </td>
                   <td className="p-3 sm:p-4">
-                    <Button2 onClick={() => navigate(`/users/${user.id}`)}>
+                    <Button onClick={() => navigate(`/users/${user.id}`)}>
                       View
-                    </Button2>
+                    </Button>
                   </td>
                 </tr>
               ))}

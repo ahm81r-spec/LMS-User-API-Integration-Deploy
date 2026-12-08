@@ -2,7 +2,24 @@ import { contents } from "../data/contents";
 import { Card } from "./ui/card";
 import { ImageMagnifier } from "./ui/magnifier";
 
-export default function ContentsCard({ canAccessAssignments, onAssignments }) {
+export default function ContentsCard({
+  onOnlineMaterial,
+  isAuthenticated,
+  canAccessAssignments,
+  onAssignments,
+  onLoginRequired,
+  onCertificate,
+}) {
+  const getClickHandler = (contentId) => {
+    if (contentId === 1) return onOnlineMaterial;
+    if (contentId === 2) {
+      if (!isAuthenticated) return onLoginRequired;
+      if (canAccessAssignments) return onAssignments;
+    }
+    if (contentId === 3) return onCertificate;
+    return undefined;
+  };
+
   return (
     <div className="why-dibiedu grid flex-col gap-5">
       <div className="description">
@@ -21,11 +38,7 @@ export default function ContentsCard({ canAccessAssignments, onAssignments }) {
             icon={<ImageMagnifier src={content.icon} alt={content.alt} />}
             title={content.title}
             desc={content.desc}
-            onClick={
-              content.id === 2 && canAccessAssignments
-                ? onAssignments
-                : undefined
-            }
+            onClick={getClickHandler(content.id)}
           />
         ))}
       </div>

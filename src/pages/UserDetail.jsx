@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button2 } from "./ui/button";
+import { Button } from "../components/ui/button";
 
 export default function UserDetail({ userId, token, onBack }) {
   const [user, setUser] = useState(null);
@@ -39,7 +39,7 @@ export default function UserDetail({ userId, token, onBack }) {
   if (error) {
     return (
       <main className="mx-auto max-w-3xl px-4 pb-12">
-        <Button2 onClick={onBack}>Back to users</Button2>
+        <Button onClick={onBack}>Back to users</Button>
         <p role="alert" className="text-rose-700">
           Error: {error}
         </p>
@@ -50,7 +50,7 @@ export default function UserDetail({ userId, token, onBack }) {
 
   return (
     <main className="mx-auto max-w-3xl px-4 pb-12">
-      <Button2 onClick={onBack}>Back to users</Button2>
+      <Button onClick={onBack}>Back to users</Button>
       <section className="mt-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
           <img

@@ -1,7 +1,11 @@
 import { useState } from "react";
-import { Button2 } from "./ui/button";
+import { Button } from "../components/ui/button";
 
-export default function Login({ initialMode = "login", onAuthenticated }) {
+export default function Login({
+  initialMode = "login",
+  onAuthenticated,
+  onModeChange,
+}) {
   const [mode, setMode] = useState(initialMode);
   const [username, setUsername] = useState();
   const [password, setPassword] = useState();
@@ -83,6 +87,7 @@ export default function Login({ initialMode = "login", onAuthenticated }) {
 
   const switchMode = (nextMode) => {
     setMode(nextMode);
+    onModeChange?.(nextMode);
     setError("");
     setSuccess("");
   };
@@ -96,12 +101,7 @@ export default function Login({ initialMode = "login", onAuthenticated }) {
         <h1 className="text-2xl font-bold text-slate-900">
           {mode === "register" ? "Create an account" : "Log in to DibiEdu"}
         </h1>
-        {mode === "login" && (
-          <p className="text-sm text-slate-600">
-            Demo login: <strong>michaelw</strong> /{" "}
-            <strong>michaelwpass</strong>
-          </p>
-        )}
+
         {error && (
           <div
             role="alert"
@@ -204,13 +204,13 @@ export default function Login({ initialMode = "login", onAuthenticated }) {
           />
         </div>
 
-        <Button2 type="submit" disabled={loading} className="w-full">
+        <Button type="submit" disabled={loading} className="w-full">
           {loading
             ? "Please wait..."
             : mode === "register"
               ? "Register"
               : "Log In"}
-        </Button2>
+        </Button>
 
         <p className="text-sm text-center text-slate-600">
           {mode === "register"

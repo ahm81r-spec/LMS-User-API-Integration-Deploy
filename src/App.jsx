@@ -3,15 +3,22 @@ import CoursesCard from "./components/CoursesCard";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
-import UsersPage from "./components/UsersPage";
-import Login from "./components/Login";
-import Assignments from "./components/Assignments";
-import UserDetail from "./components/UserDetail";
-import { useState } from "react";
+import UsersPage from "./pages/UsersPage";
+import Login from "./pages/Login";
+import Assignments from "./pages/Assignments";
+import UserDetail from "./pages/UserDetail";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
+import ContactUs from "./pages/ContactUs";
+import About from "./pages/About";
+import Certificate from "./pages/Certificate";
+import OnlineMaterial from "./pages/OnlineMaterial";
+import { useEffect, useState } from "react";
 import {
   Navigate,
   Route,
   Routes,
+  useLocation,
   useNavigate,
   useParams,
 } from "react-router-dom";
@@ -78,6 +85,9 @@ export default function App() {
         onUser={() => navigate("/users")}
         onLogout={handleLogout}
       />
+
+      <ScrollToHash />
+
       <Routes>
         <Route
           path="/"
@@ -86,8 +96,15 @@ export default function App() {
               <main className="flex flex-col justify-around w-full max-w-[65em] mx-auto px-4">
                 <Hero />
                 <ContentsCard
+                  onOnlineMaterial={() => navigate("/online-material")}
+                  isAuthenticated={Boolean(accessToken)}
                   canAccessAssignments={canAccessAssignments}
                   onAssignments={() => navigate("/assignments")}
+                  onLoginRequired={() => {
+                    setAuthMode("login");
+                    navigate("/auth");
+                  }}
+                  onCertificate={() => navigate("/certificate")}
                 />
                 <CoursesCard />
               </main>
@@ -133,7 +150,9 @@ export default function App() {
         <Route
           path="/assignments"
           element={
-            canAccessAssignments ? (
+            !accessToken ? (
+              <Navigate to="/auth" replace />
+            ) : canAccessAssignments ? (
               <Assignments role={user.role} userId={user.id} />
             ) : (
               <p role="alert" className="mx-auto max-w-4xl p-8 text-rose-700">
@@ -146,9 +165,65 @@ export default function App() {
           path="/auth"
           element={
             <Login
+              key={authMode}
               initialMode={authMode}
+              onModeChange={setAuthMode}
               onAuthenticated={handleAuthenticated}
             />
+          }
+        />
+        <Route
+          path="/privacy-policy"
+          element={
+            <>
+              <PrivacyPolicy />
+              <Footer />
+            </>
+          }
+        />
+        <Route
+          path="/terms-of-service"
+          element={
+            <>
+              <TermsOfService />
+              <Footer />
+            </>
+          }
+        />
+        <Route
+          path="/contact-us"
+          element={
+            <>
+              <ContactUs />
+              <Footer />
+            </>
+          }
+        />
+        <Route
+          path="/about"
+          element={
+            <>
+              <About />
+              <Footer />
+            </>
+          }
+        />
+        <Route
+          path="/certificate"
+          element={
+            <>
+              <Certificate />
+              <Footer />
+            </>
+          }
+        />
+        <Route
+          path="/online-material"
+          element={
+            <>
+              <OnlineMaterial />
+              <Footer />
+            </>
           }
         />
         <Route path="*" element={<Navigate to="/" replace />} />
@@ -160,4 +235,19 @@ export default function App() {
 function UserDetailRoute({ token, onBack }) {
   const { userId } = useParams();
   return <UserDetail userId={userId} token={token} onBack={onBack} />;
+}
+
+function ScrollToHash() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const element = document.getElementById(hash.replace("#", ""));
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [pathname, hash]);
+
+  return null;
 }

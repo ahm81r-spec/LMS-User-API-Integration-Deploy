@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "./ui/button";
 import { ImageMagnifier } from "./ui/magnifier";
 
@@ -39,10 +40,7 @@ export default function Navbar({
     <div className="mt-2 mb-12 px-4">
       <div className="flex justify-between border-b border-[#e5e8eb] pb-4 ">
         <div className="flex items-center ml-[2.5%] cursor-pointer">
-          <ImageMagnifier
-            src={"/public/assets/logo.svg"}
-            alt={"logo DibiEdu"}
-          />
+          <ImageMagnifier src={"/assets/logo.svg"} alt={"logo DibiEdu"} />
         </div>
         <div
           className={`hidden sm:flex gap-4 items-center mr-[2.5%] sm:px-0 ${aNavBar.className} ${aNavBar.className2} ${aNavBar.className3}`}
@@ -50,9 +48,8 @@ export default function Navbar({
           <a href="#" onClick={handleHome}>
             Home
           </a>
-          <a href="#courses">Courses</a>
-          <a href="#">About</a>
-          <a href="#">Contact</a>
+          <Link to="/#courses">Courses</Link>
+          <Link to="/about">About</Link>
           {isAuthenticated && canAccessUsers && (
             <a href="#users" onClick={handleUsers}>
               Users
@@ -63,7 +60,12 @@ export default function Navbar({
               <span className="text-sm text-slate-600">
                 Hello, {userName || "user"}
               </span>
-              <Button onClick={onLogout}>Log Out</Button>
+              <Button
+                onClick={onLogout}
+                className="bg-[#125ced] text-white transition-colors"
+              >
+                Log Out
+              </Button>
             </>
           ) : (
             <>
@@ -74,7 +76,12 @@ export default function Navbar({
               >
                 Log In
               </button>
-              <Button onClick={onSignUp}>Sign Up</Button>
+              <Button
+                onClick={onSignUp}
+                className="bg-[#125ced] text-white transition-colors"
+              >
+                Sign Up
+              </Button>
             </>
           )}
         </div>
@@ -116,27 +123,21 @@ export default function Navbar({
         >
           Home
         </a>
-        <a
-          href="#courses"
+        <Link
+          to="/#courses"
           onClick={() => setIsMenuOpen(false)}
           className="rounded-md px-3 py-2 text-slate-800 no-underline hover:bg-slate-100"
         >
           Courses
-        </a>
-        <a
-          href="#"
+        </Link>
+        <Link
+          to="/about"
           onClick={() => setIsMenuOpen(false)}
           className="rounded-md px-3 py-2 text-slate-800 no-underline hover:bg-slate-100"
         >
           About
-        </a>
-        <a
-          href="#"
-          onClick={() => setIsMenuOpen(false)}
-          className="rounded-md px-3 py-2 text-slate-800 no-underline hover:bg-slate-100"
-        >
-          Contact
-        </a>
+        </Link>
+
         {isAuthenticated && canAccessUsers && (
           <a
             href="#users"
@@ -157,7 +158,7 @@ export default function Navbar({
                   onLogout();
                   setIsMenuOpen(false);
                 }}
-                className="mt-0"
+                className="mt-0 bg-[#125ced] text-white transition-colors"
               >
                 Log Out
               </Button>
@@ -179,7 +180,7 @@ export default function Navbar({
                   onSignUp();
                   setIsMenuOpen(false);
                 }}
-                className="mt-0"
+                className="mt-0 bg-[#125ced] text-white transition-colors"
               >
                 Sign Up
               </Button>

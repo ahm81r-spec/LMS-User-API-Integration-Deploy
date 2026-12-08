@@ -1,10 +1,8 @@
-import { Button } from "./ui/button";
-
 export default function Hero() {
   return (
     <div className="mb-4 relative">
       <img
-        src="/public/assets/Unlock your potential.png"
+        src="/assets/Unlock your potential.png"
         alt="Unlock your potential"
         className="block w-full h-[clamp(340px,42vw,520px)] object-cover object-center rounded-lg z-100 brightness-[.60]"
       />
@@ -15,7 +13,6 @@ export default function Hero() {
           comprehensive online courses. Learn at your own pace, anytime,
           anywhere.
         </p>
-        <Button>Start Learning</Button>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Pagination from "./ui/pagination";
+import Pagination from "../components/ui/pagination";
 
 export default function Assignments({ role, userId }) {
   const [todos, setTodos] = useState([]);
@@ -12,14 +12,12 @@ export default function Assignments({ role, userId }) {
   const [quotes, setQuotes] = useState([]);
   const [quotesLoading, setQuotesLoading] = useState(true);
   const [quotesError, setQuotesError] = useState("");
+  const [quoteTotal, setQuoteTotal] = useState(0);
   const [showAllQuestions, setShowAllQuestions] = useState(false);
   const [questionPage, setQuestionPage] = useState(1);
   const questionsPerPage = 3;
-  const questionPageCount = Math.ceil(quotes.length / questionsPerPage);
-  const visibleQuestions = quotes.slice(
-    (questionPage - 1) * questionsPerPage,
-    questionPage * questionsPerPage,
-  );
+  const questionPageCount = Math.ceil(quoteTotal / questionsPerPage);
+  const visibleQuestions = quotes;
   const filteredTodos = todos.filter((todo) =>
     todo.completed ? completionFilters.completed : completionFilters.incomplete,
   );
@@ -71,18 +69,27 @@ export default function Assignments({ role, userId }) {
     let active = true;
 
     const fetchQuotes = async () => {
+      setQuotesLoading(true);
+      setQuotesError("");
+
       try {
-        const response = await fetch("https://dummyjson.com/quotes");
+        const skip = (questionPage - 1) * questionsPerPage;
+        const response = await fetch(
+          `https://dummyjson.com/quotes?limit=${questionsPerPage}&skip=${skip}`,
+        );
         const data = await response.json();
 
         if (!response.ok) {
           throw new Error(data.message || "Failed to fetch quiz questions.");
         }
-        if (!Array.isArray(data.quotes)) {
+        if (!Array.isArray(data.quotes) || typeof data.total !== "number") {
           throw new Error("The quiz questions response was invalid.");
         }
 
-        if (active) setQuotes(data.quotes);
+        if (active) {
+          setQuotes(data.quotes);
+          setQuoteTotal(data.total);
+        }
       } catch (requestError) {
         if (active) setQuotesError(requestError.message);
       } finally {
@@ -94,7 +101,7 @@ export default function Assignments({ role, userId }) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [questionPage, questionsPerPage]);
 
   return (
     <main className="mx-auto max-w-4xl px-4 pb-12">

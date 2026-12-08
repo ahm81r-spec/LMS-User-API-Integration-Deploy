@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button2 } from "./button";
+import { Button } from "./button";
 
 export default function Pagination({
   page,
@@ -34,13 +34,13 @@ export default function Pagination({
     <div
       className={`flex flex-wrap items-center justify-center gap-3 ${className}`}
     >
-      <Button2
+      <Button
         type="button"
         onClick={() => changePage(page - 1)}
         disabled={page === 1}
       >
         Previous
-      </Button2>
+      </Button>
       <form onSubmit={handlePageSubmit} className="flex items-center gap-2">
         <label htmlFor="pagination-page" className="text-sm">
           Page
@@ -57,26 +57,26 @@ export default function Pagination({
           className="w-16 rounded-md border border-slate-300 px-2 py-1"
         />
         <span>of {pageCount}</span>
-        <Button2 type="submit" disabled={pageCount < 1}>
+        <Button type="submit" disabled={pageCount < 1}>
           Go
-        </Button2>
+        </Button>
       </form>
-      <Button2
+      <Button
         type="button"
         onClick={() => changePage(page + 1)}
         disabled={page === pageCount}
       >
         Next
-      </Button2>
-      <Button2 type="button" onClick={() => onExpandedChange(false)}>
+      </Button>
+      <Button type="button" onClick={() => onExpandedChange(false)}>
         Hide
-      </Button2>
+      </Button>
     </div>
   ) : (
     <div className={`flex justify-center ${className}`}>
-      <Button2 type="button" onClick={() => onExpandedChange(true)}>
+      <Button type="button" onClick={() => onExpandedChange(true)}>
         {viewAllLabel}
-      </Button2>
+      </Button>
     </div>
   );
 }

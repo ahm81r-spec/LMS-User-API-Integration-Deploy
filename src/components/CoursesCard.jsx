@@ -11,32 +11,44 @@ export default function CoursesCard() {
   const [postsError, setPostsError] = useState("");
   const [showAllCourses, setShowAllCourses] = useState(false);
   const [page, setPage] = useState(1);
-  const allCourses = [...courses, ...postCourses];
-  const pageCount = Math.ceil(allCourses.length / coursesPerPage);
-  const visibleCourses = allCourses.slice(
-    (page - 1) * coursesPerPage,
-    page * coursesPerPage,
-  );
+  const [postCoursesTotal, setPostCoursesTotal] = useState(0);
+  const localPageCount = Math.ceil(courses.length / coursesPerPage);
+  const pageCount =
+    localPageCount + Math.ceil(postCoursesTotal / coursesPerPage);
+  const visibleCourses =
+    page <= localPageCount
+      ? courses.slice((page - 1) * coursesPerPage, page * coursesPerPage)
+      : postCourses;
 
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
 
     const fetchPostCourses = async () => {
+      setPostsLoading(true);
+      setPostsError("");
+      setPostCourses([]);
+
       try {
-        const response = await fetch("https://dummyjson.com/posts");
+        const apiPage = page <= localPageCount ? 1 : page - localPageCount;
+        const skip = (apiPage - 1) * coursesPerPage;
+        const response = await fetch(
+          `https://dummyjson.com/posts?limit=${coursesPerPage}&skip=${skip}`,
+        );
         const data = await response.json();
 
         if (!response.ok) {
           throw new Error(data.message || "Failed to fetch more courses.");
         }
-        if (!Array.isArray(data.posts)) {
+        if (!Array.isArray(data.posts) || typeof data.total !== "number") {
           throw new Error("The posts response was invalid.");
         }
 
         if (active) {
+          setPostCoursesTotal(data.total);
           setPostCourses(
-            data.posts.map((post, index) => ({
-              id: index + 10,
+            data.posts.map((post) => ({
+              id: post.id,
               img: `https://dummyjson.com/image/300x200?type=webp&text=${encodeURIComponent(post.title)}&fontSize=8`,
               alt: `${post.title} poster`,
               title: post.title,
@@ -45,7 +57,9 @@ export default function CoursesCard() {
           );
         }
       } catch (requestError) {
-        if (active) setPostsError(requestError.message);
+        if (active && requestError.name !== "AbortError") {
+          setPostsError(requestError.message);
+        }
       } finally {
         if (active) setPostsLoading(false);
       }
@@ -54,8 +68,9 @@ export default function CoursesCard() {
     fetchPostCourses();
     return () => {
       active = false;
+      controller.abort();
     };
-  }, []);
+  }, [page, localPageCount]);
 
   return (
     <div className="courses flex flex-col items-stretch gap-5" id="courses">

@@ -1,23 +1,23 @@
 export const contents = [
   {
     id: 1,
-    icon: "/public/assets/book.svg",
+    icon: "/assets/book.svg",
     alt: "book icon",
     title: "Online Material",
-    desc: "Acces a vast library of high-quality learning materials,including videos, articles, and interactive content.",
+    desc: "Access learning materials such as videos, articles, and interactive content to support your studies.",
   },
   {
     id: 2,
-    icon: "/public/assets/sheet.svg",
+    icon: "/assets/sheet.svg",
     alt: "paper sheet icon",
     title: "Quizzes & Assignments",
     desc: "Test your knowledge and reinforce your learning with engaging quizzes and practical assignments.",
   },
   {
     id: 3,
-    icon: "/public/assets/certificate.svg",
+    icon: "/assets/certificate.svg",
     alt: "certificate icon",
     title: "Certificates",
-    desc: "Earn certificates upon complition of courses,showcasing your achievements and enhhancing your credentials.",
+    desc: "Earn a certificate after completing a course to recognize your learning achievements.",
   },
 ];
